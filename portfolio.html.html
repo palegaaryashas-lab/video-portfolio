@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yashas N | Freelance Video Editor &amp; Visual Storyteller (Premiere Pro 2027)</title>
+
+  <!-- Google Fonts: Inter, Space Grotesk (Editorial Display) & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            studioBg: '#09090b',
+            studioCard: '#121216',
+            amberGold: '#f59e0b',
+            amberWarm: '#fbbf24',
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #09090b;
+      color: #fafafa;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Cinema Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Studio Glassmorphism */
+    .studio-panel {
+      background: rgba(18, 18, 22, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .studio-panel:hover {
+      border-color: rgba(245, 158, 11, 0.42);
+      box-shadow: 0 18px 40px -15px rgba(245, 158, 11, 0.14);
+    }
+
+    .studio-nav {
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 relative">
+
+  <!-- Subtle Cinema Film Grain -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Ambient Studio Warm Light Glows -->
+  <div class="fixed -top-24 left-1/4 w-[28rem] h-[28rem] bg-amber-500/10 rounded-full blur-[150px] pointer-events-none -z-10 animate-pulse-slow"></div>
+  <div class="fixed bottom-0 right-1/5 w-[26rem] h-[26rem] bg-orange-600/10 rounded-full blur-[150px] pointer-events-none -z-10"></div>
+
+  <!-- 1. NAVIGATION BAR -->
+  <header class="fixed top-0 inset-x-0 z-50 studio-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Brand Logo + Premiere Pro 2027 Badge -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-zinc-950 font-display font-bold text-lg shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+            Y
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="font-display font-bold tracking-tight text-white text-lg sm:text-xl">YASHAS N.</span>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/35">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+              Premiere Pro 2027
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+          <a href="#work" class="hover:text-amber-400 transition-colors">Showreel / Work</a>
+          <a href="#services" class="hover:text-amber-400 transition-colors">Services &amp; Niches</a>
+          <a href="#pipeline" class="hover:text-amber-400 transition-colors">Editing Workflow</a>
+          <a href="#contact" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold hover:bg-amber-400 transition-all shadow-md shadow-amber-500/20">
+            Book an Edit
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 hover:text-amber-400">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-3">
+      <div class="pb-2 border-b border-zinc-800">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold uppercase bg-amber-500/15 text-amber-300 border border-amber-500/30">
+          Adobe Premiere Pro 2027 Editor
+        </span>
+      </div>
+      <a href="#work" onclick="toggleMobileMenu()" class="block py-2 text-zinc-200 hover:text-amber-400 font-medium">Showreel / Work</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block py-2 text-zinc-200 hover:text-amber-400 font-medium">Services &amp; Niches</a>
+      <a href="#pipeline" onclick="toggleMobileMenu()" class="block py-2 text-zinc-200 hover:text-amber-400 font-medium">Editing Workflow</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2.5 px-4 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-center">Contact / Book an Edit</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 2. HERO SECTION -->
+    <section id="hero" class="pt-28 pb-20 sm:pt-36 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-amber-500/30 text-amber-300 text-xs font-mono">
+            <i class="fa-solid fa-film text-amber-400"></i>
+            <span>Freelance Video Editor &amp; Visual Storyteller &bull; Karnataka, India</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+            Crafting High-Retention Edits &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500">Cinematic Stories.</span>
+          </h1>
+
+          <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            I’m <span class="text-white font-semibold">Yashas N</span>—a dedicated Video Editor specializing in <span class="text-amber-400 font-medium">Adobe Premiere Pro 2027</span> post-production workflows. From viral Instagram Reels and adrenaline-charged car/bike delivery reveals to multi-cam YouTube podcasts, high-converting ads, and emotional wedding films.
+          </p>
+
+          <!-- Hero CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#work" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-zinc-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 hover:-translate-y-0.5 transition-all flex items-center gap-2.5">
+              <i class="fa-solid fa-play"></i>
+              <span>Watch Selected Work</span>
+            </a>
+
+            <a href="#contact" class="px-6 py-3.5 rounded-xl studio-panel text-white border border-zinc-700 hover:border-amber-400/60 font-semibold text-sm sm:text-base hover:-translate-y-0.5 transition-all flex items-center gap-2">
+              <i class="fa-solid fa-calendar-check text-amber-400"></i>
+              <span>Book an Edit / Get a Quote</span>
+            </a>
+
+            <a href="https://www.instagram.com/_yashu_vlogs_?bqrl=MXV0Nms1a3h3cjYwZg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl studio-panel text-amber-300 border border-amber-500/35 hover:border-amber-400 font-semibold text-sm sm:text-base hover:-translate-y-0.5 transition-all flex items-center gap-2">
+              <i class="fa-brands fa-instagram text-amber-400 text-lg"></i>
+              <span>@_yashu_vlogs_</span>
+            </a>
+          </div>
+
+          <!-- Quick Stats Bar -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-6 border-t border-zinc-800/90">
+            <div class="p-3.5 rounded-2xl bg-zinc-900/70 border border-zinc-800/80 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-white">Premiere Pro 2027</p>
+                <p class="text-[11px] text-zinc-400">AI-Assisted &amp; Pro Timeline</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-zinc-900/70 border border-zinc-800/80 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-white">4K Color &amp; Sound</p>
+                <p class="text-[11px] text-zinc-400">Lumetri LUTs &amp; SFX Mix</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-zinc-900/70 border border-zinc-800/80 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-white">Fast Turnaround</p>
+                <p class="text-[11px] text-zinc-400">For Creators &amp; Brands</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual: Premiere Pro 2027 NLE Timeline Monitor Card -->
+        <div class="lg:col-span-5">
+          <div class="studio-panel rounded-3xl p-5 sm:p-6 shadow-2xl relative overflow-hidden">
+            <!-- NLE Top Monitor Bar -->
+            <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-zinc-800">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 font-mono text-[11px] font-bold">Pr 2027</span>
+                <span class="text-xs font-mono text-zinc-400">MASTER_SHOWREEL_4K.prproj</span>
+              </div>
+              <span class="text-[11px] font-mono text-amber-400">00:01:42:18</span>
+            </div>
+
+            <!-- Simulated Cinema Preview Frame -->
+            <div onclick="openProjectModal('car-delivery')" class="relative rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-zinc-800 group cursor-pointer mb-4">
+              <img 
+                src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1000&q=80" 
+                alt="Luxury Sports Car Delivery Cinematography Preview"
+                onerror="this.src='https://placehold.co/800x450/121216/f59e0b?text=Yashas+N+Showreel+2027'"
+                class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/30 to-transparent"></div>
+              
+              <!-- Safe Margins & Timecode -->
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-white/80">
+                <span class="px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm border border-white/10">REC &bull; 4K 60FPS</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/90 text-zinc-950 font-bold">FEATURED REEL</span>
+              </div>
+
+              <!-- Center Play Trigger -->
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-14 h-14 rounded-full bg-amber-500/90 text-zinc-950 flex items-center justify-center text-lg shadow-xl shadow-amber-500/30 group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-play ml-0.5"></i>
+                </div>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                <div>
+                  <p class="text-xs font-mono text-amber-300">Automotive &bull; Reels &bull; Ads &bull; Weddings</p>
+                  <p class="text-sm font-bold text-white">Click to Inspect Editing Breakdown</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Simulated Multi-Track Timeline Tracks -->
+            <div class="space-y-1.5 font-mono text-[10px]">
+              <div class="flex items-center gap-2">
+                <span class="w-8 text-zinc-500">V3</span>
+                <div class="flex-1 h-4 rounded bg-zinc-900 border border-zinc-800 flex items-center px-1.5 gap-1">
+                  <span class="w-1/4 h-2.5 rounded-sm bg-amber-500/80"></span>
+                  <span class="w-1/3 h-2.5 rounded-sm bg-amber-400/60 ml-4"></span>
+                  <span class="w-1/5 h-2.5 rounded-sm bg-amber-500/80 ml-auto"></span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-8 text-zinc-500">V2</span>
+                <div class="flex-1 h-4 rounded bg-zinc-900 border border-zinc-800 flex items-center px-1.5 gap-1">
+                  <span class="w-2/5 h-2.5 rounded-sm bg-indigo-500/70"></span>
+                  <span class="w-1/2 h-2.5 rounded-sm bg-indigo-400/60 ml-2"></span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-8 text-zinc-500">A1</span>
+                <div class="flex-1 h-4 rounded bg-zinc-900 border border-zinc-800 flex items-center px-1.5 gap-1">
+                  <span class="w-full h-2.5 rounded-sm bg-emerald-500/50"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE VIDEO SHOWCASE (FILTERABLE PORTFOLIO GRID) -->
+    <section id="work" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-zinc-800/80">
+      <div class="space-y-4 mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Selected Edits &amp; Showreel</span>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Signature Editing Portfolio</h2>
+            <p class="text-zinc-400 mt-1.5 max-w-2xl text-sm sm:text-base">
+              Filter across every niche I edit in Adobe Premiere Pro 2027. Click any project card to view the editing breakdown, deliverables, and showreel player.
+            </p>
+          </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div role="tablist" aria-label="Video Editing Categories" class="flex flex-wrap gap-2 pt-3">
+          <button onclick="filterPortfolio('all')" id="tab-all" role="tab" aria-selected="true" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-amber-500 text-zinc-950 shadow-md shadow-amber-500/20">
+            All Projects (6)
+          </button>
+          <button onclick="filterPortfolio('reels')" id="tab-reels" role="tab" aria-selected="false" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-amber-500/40 hover:text-white transition-all">
+            Reels &amp; Shorts
+          </button>
+          <button onclick="filterPortfolio('automotive')" id="tab-automotive" role="tab" aria-selected="false" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-amber-500/40 hover:text-white transition-all">
+            Car &amp; Bike Delivery
+          </button>
+          <button onclick="filterPortfolio('podcast')" id="tab-podcast" role="tab" aria-selected="false" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-amber-500/40 hover:text-white transition-all">
+            YouTube &amp; Podcasts
+          </button>
+          <button onclick="filterPortfolio('ads')" id="tab-ads" role="tab" aria-selected="false" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-amber-500/40 hover:text-white transition-all">
+            Commercial Ads
+          </button>
+          <button onclick="filterPortfolio('wedding')" id="tab-wedding" role="tab" aria-selected="false" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-amber-500/40 hover:text-white transition-all">
+            Wedding &amp; Pre-Wedding
+          </button>
+        </div>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- 4. SERVICES & NICHES BREAKDOWN -->
+    <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-zinc-800/80">
+      <div class="mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">What I Edit</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Specialized Video Editing Services</h2>
+        <p class="text-zinc-400 mt-2 max-w-2xl text-sm sm:text-base">
+          Every format demands a distinct rhythm, color mood, and sound profile. Here is how I elevate each niche.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Service 1: Reels & Shorts -->
+        <div class="studio-panel rounded-3xl p-6 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Instagram Reels &amp; Shorts</h3>
+            <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
+              Scroll-stopping vertical edits built around 3-second visual hooks, animated kinetic captions, dynamic zoom cuts, and crisp sound effects that maximize watch-time and shares.
+            </p>
+          </div>
+          <div class="pt-4 mt-5 border-t border-zinc-800/80 flex items-center justify-between text-xs font-mono text-amber-300">
+            <span>9:16 Vertical</span>
+            <span>Hook + Retention Focus</span>
+          </div>
+        </div>
+
+        <!-- Service 2: Car & Bike Delivery -->
+        <div class="studio-panel rounded-3xl p-6 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-motorcycle"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Car &amp; Bike Delivery Videos</h3>
+            <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
+              High-energy showroom reveals and rolling shots featuring optical-flow speed ramps, deep exhaust note audio layering, bass-drop beat sync, and aggressive metallic color grades.
+            </p>
+          </div>
+          <div class="pt-4 mt-5 border-t border-zinc-800/80 flex items-center justify-between text-xs font-mono text-amber-300">
+            <span>4K 60fps Slow-Mo</span>
+            <span>Exhaust &amp; Beat Sync</span>
+          </div>
+        </div>
+
+        <!-- Service 3: YouTube & Podcasts -->
+        <div class="studio-panel rounded-3xl p-6 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-microphone-lines"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">YouTube &amp; Multi-Cam Podcasts</h3>
+            <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
+              Complete long-form post-production including multi-cam angle switching, viral teaser trailer intros, studio voice enhancement, contextual B-roll overlays, and chapter structuring.
+            </p>
+          </div>
+          <div class="pt-4 mt-5 border-t border-zinc-800/80 flex items-center justify-between text-xs font-mono text-amber-300">
+            <span>Multi-Cam Sync</span>
+            <span>+ Viral Shorts Cutdowns</span>
+          </div>
+        </div>
+
+        <!-- Service 4: Commercial Ads -->
+        <div class="studio-panel rounded-3xl p-6 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Commercial &amp; Brand Ads</h3>
+            <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
+              Conversion-driven promo videos and performance ad creatives with snappy transitions, clean motion graphics callouts, product highlight framing, and clear CTA end-cards.
+            </p>
+          </div>
+          <div class="pt-4 mt-5 border-t border-zinc-800/80 flex items-center justify-between text-xs font-mono text-amber-300">
+            <span>Meta / YouTube Ads</span>
+            <span>16:9, 4:5 &amp; 9:16</span>
+          </div>
+        </div>
+
+        <!-- Service 5: Wedding & Pre-Wedding Films -->
+        <div class="studio-panel rounded-3xl p-6 transition-all flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mb-5">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white">Cinematic Wedding &amp; Pre-Wedding Films</h3>
+              <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
+                Timeless, story-first wedding highlight films and romantic pre-wedding teasers. Crafted with natural skin-tone color grading, warm golden-hour LUTs, seamless vow &amp; speech audio weaving, and emotional music pacing.
+              </p>
+            </div>
+            <div class="lg:col-span-4 bg-zinc-950/80 border border-zinc-800 rounded-2xl p-4 space-y-2.5 text-xs font-mono">
+              <div class="flex items-center gap-2 text-zinc-200">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Pre-Wedding Romantic Teasers</span>
+              </div>
+              <div class="flex items-center gap-2 text-zinc-200">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>4K Wedding Highlight Films</span>
+              </div>
+              <div class="flex items-center gap-2 text-zinc-200">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Instagram Save-The-Date Reels</span>
+              </div>
+              <div class="flex items-center gap-2 text-zinc-200">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>True-to-Life Skin Tone Grading</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. TOOLS & POST-PRODUCTION PIPELINE -->
+    <section id="pipeline" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-zinc-800/80">
+      <div class="mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Post-Production Arsenal</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Tools &amp; Editing Workflow</h2>
+        <p class="text-zinc-400 mt-2 max-w-2xl text-sm sm:text-base">
+          Powered by Adobe Premiere Pro 2027 as my primary non-linear editing suite, backed by dedicated color grading and rapid social workflows.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Primary Suite: Adobe Premiere Pro 2027 -->
+        <div class="lg:col-span-7 studio-panel rounded-3xl p-6 sm:p-8 border-t-2 border-t-amber-400">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-indigo-950 border border-indigo-400/40 text-indigo-300 font-display font-bold text-2xl flex items-center justify-center shadow-lg">
+                Pr
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-xl sm:text-2xl font-bold text-white">Adobe Premiere Pro 2027</h3>
+                </div>
+                <p class="text-xs font-mono text-amber-400 mt-0.5">Primary Editing, Sound &amp; Finishing Suite</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              Main NLE Suite
+            </span>
+          </div>
+
+          <p class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-6">
+            Every timeline is structured for precision, speed, and broadcast-ready delivery—utilizing Premiere Pro 2027’s latest AI-accelerated audio/text tools alongside frame-accurate manual keyframing.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 flex items-start gap-3">
+              <i class="fa-solid fa-swatchbook text-amber-400 mt-1"></i>
+              <div>
+                <p class="text-sm font-semibold text-white">Lumetri Color &amp; LUTs</p>
+                <p class="text-xs text-zinc-400 mt-0.5">LOG-to-Rec.709 conversion, shot matching &amp; custom mood looks</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 flex items-start gap-3">
+              <i class="fa-solid fa-wave-square text-amber-400 mt-1"></i>
+              <div>
+                <p class="text-sm font-semibold text-white">Essential Sound &amp; SFX</p>
+                <p class="text-xs text-zinc-400 mt-0.5">Dialogue clarity, automotive exhaust Foley &amp; ducking</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 flex items-start gap-3">
+              <i class="fa-solid fa-gauge-high text-amber-400 mt-1"></i>
+              <div>
+                <p class="text-sm font-semibold text-white">Optical Flow Speed Ramping</p>
+                <p class="text-xs text-zinc-400 mt-0.5">Butter-smooth velocity curves for car/bike &amp; action shots</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 flex items-start gap-3">
+              <i class="fa-solid fa-layer-group text-amber-400 mt-1"></i>
+              <div>
+                <p class="text-sm font-semibold text-white">Multi-Cam &amp; Dynamic Link</p>
+                <p class="text-xs text-zinc-400 mt-0.5">Seamless podcast angle switching &amp; motion graphic titles</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supporting Tools & 4-Step Client Workflow -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Supporting Software -->
+          <div class="studio-panel rounded-3xl p-6">
+            <h3 class="text-lg font-bold text-white mb-4">Supporting Post-Production Tools</h3>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono font-bold text-xs flex items-center justify-center">
+                  DR
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-white">DaVinci Resolve</p>
+                  <p class="text-xs text-zinc-400">Node-based cinema color grading &amp; halation/film grain finishing</p>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono font-bold text-xs flex items-center justify-center">
+                  CC
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-white">CapCut Desktop</p>
+                  <p class="text-xs text-zinc-400">Trend-driven short-form pacing, viral captions &amp; rapid social variants</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Step Delivery Pipeline -->
+          <div class="studio-panel rounded-3xl p-6">
+            <h3 class="text-lg font-bold text-white mb-4">How We Work Together</h3>
+            <ol class="space-y-3 text-xs sm:text-sm">
+              <li class="flex items-center gap-3 text-zinc-300">
+                <span class="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono text-xs flex items-center justify-center shrink-0">1</span>
+                <span>Share raw footage via Google Drive + reference vibe</span>
+              </li>
+              <li class="flex items-center gap-3 text-zinc-300">
+                <span class="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono text-xs flex items-center justify-center shrink-0">2</span>
+                <span>Story assembly, beat-sync cutting &amp; sound design in Pr 2027</span>
+              </li>
+              <li class="flex items-center gap-3 text-zinc-300">
+                <span class="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono text-xs flex items-center justify-center shrink-0">3</span>
+                <span>Color grading, motion titles &amp; review draft delivery</span>
+              </li>
+              <li class="flex items-center gap-3 text-zinc-300">
+                <span class="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono text-xs flex items-center justify-center shrink-0">4</span>
+                <span>Revisions &amp; final high-bitrate 4K / 1080p master export</span>
+              </li>
+            </ol>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & PROJECT INQUIRY SECTION -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-zinc-800/80">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Left Direct Contact & Showreel Vault -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Book an Edit</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Let’s Cut Your Next Video</h2>
+            <p class="text-zinc-400 mt-3 text-sm sm:text-base leading-relaxed">
+              Need a single high-impact Reel, a luxury car/bike delivery edit, monthly YouTube podcast editing, or a full wedding highlight film? Send over your project brief and raw footage link.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Direct Email with One-Click Copy -->
+            <div class="studio-panel rounded-2xl p-4 flex items-center justify-between gap-3">
+              <a href="mailto:yashueditzz063@gmail.com" class="flex items-center gap-3.5 group min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-mono text-zinc-400">Direct Booking Email</p>
+                  <p class="text-sm font-semibold text-white group-hover:text-amber-300 transition-colors truncate">yashueditzz063@gmail.com</p>
+                </div>
+              </a>
+              <button onclick="copyContactEmail()" class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 hover:border-amber-500/50 text-xs font-mono text-zinc-200 hover:text-amber-300 transition-all shrink-0">
+                <i class="fa-regular fa-copy mr-1"></i><span id="copy-status">Copy</span>
+              </button>
+            </div>
+
+            <!-- Direct Phone & WhatsApp Card -->
+            <div class="studio-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <a href="tel:+91634168023" class="flex items-center gap-3.5 group">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-mono text-zinc-400">Call / WhatsApp Direct</p>
+                  <p class="text-sm font-semibold text-white group-hover:text-amber-300 transition-colors">+91 634168023</p>
+                </div>
+              </a>
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/91634168023?text=Hi%20Yashas%2C%20I%20would%20like%20to%20book%20a%20video%20edit!" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 text-xs font-mono text-emerald-300 transition-all flex items-center gap-1.5">
+                  <i class="fa-brands fa-whatsapp text-sm"></i>
+                  <span>WhatsApp</span>
+                </a>
+                <button onclick="copyContactPhone()" class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 hover:border-amber-500/50 text-xs font-mono text-zinc-200 hover:text-amber-300 transition-all">
+                  <i class="fa-regular fa-copy mr-1"></i><span id="copy-phone-status">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Google Drive Master Showreel -->
+            <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="studio-panel rounded-2xl p-4 flex items-center justify-between group block">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center">
+                  <i class="fa-brands fa-google-drive text-lg"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-mono text-amber-400">Google Drive Showreel Vault</p>
+                  <p class="text-sm font-semibold text-white group-hover:text-amber-300 transition-colors">Watch Full-Resolution Portfolio Cuts</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-zinc-500 group-hover:text-amber-400 transition-colors"></i>
+            </a>
+
+            <!-- Instagram / Social -->
+            <a href="https://www.instagram.com/_yashu_vlogs_?bqrl=MXV0Nms1a3h3cjYwZg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="studio-panel rounded-2xl p-4 flex items-center justify-between group block border border-amber-500/25">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <i class="fa-brands fa-instagram text-lg"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-mono text-amber-400">Instagram &bull; Reels &amp; Vlogs</p>
+                  <p class="text-sm font-semibold text-white group-hover:text-amber-300 transition-colors">@_yashu_vlogs_</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-zinc-500 group-hover:text-amber-400 transition-colors"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Project Brief Builder -->
+        <div class="lg:col-span-7">
+          <div class="studio-panel rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h3 class="text-xl font-bold text-white">Project Inquiry &amp; Edit Brief</h3>
+                <p class="text-xs text-zinc-400 mt-0.5">Select your video category and share your raw footage link.</p>
+              </div>
+              <span class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-amber-400">
+                Pr 2027 Ready
+              </span>
+            </div>
+
+            <form id="booking-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="client-name" class="block text-xs font-mono text-zinc-300 mb-1.5">Your Name / Brand *</label>
+                  <input type="text" id="client-name" required placeholder="e.g., Rohan / Apex Motors" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-amber-500 transition-colors" />
+                </div>
+                <div>
+                  <label for="client-contact" class="block text-xs font-mono text-zinc-300 mb-1.5">Email or WhatsApp Number *</label>
+                  <input type="text" id="client-contact" required placeholder="you@email.com / +91 ..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-amber-500 transition-colors" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="video-type" class="block text-xs font-mono text-zinc-300 mb-1.5">Video Type *</label>
+                  <select id="video-type" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-amber-500 transition-colors">
+                    <option value="Instagram Reels / YouTube Shorts">Instagram Reels / YouTube Shorts</option>
+                    <option value="Car / Bike Delivery Video">Car / Bike Delivery Video</option>
+                    <option value="YouTube Long-Form / Podcast Edit">YouTube Long-Form / Podcast Edit</option>
+                    <option value="Commercial / Brand Ad">Commercial / Brand Ad</option>
+                    <option value="Wedding Highlight Film">Wedding Highlight Film</option>
+                    <option value="Pre-Wedding Teaser / Film">Pre-Wedding Teaser / Film</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="footage-link" class="block text-xs font-mono text-zinc-300 mb-1.5">Raw Footage Link (Optional)</label>
+                  <input type="url" id="footage-link" placeholder="https://drive.google.com/..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-amber-500 transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="project-notes" class="block text-xs font-mono text-zinc-300 mb-1.5">Edit Style, Aspect Ratio &amp; Deadline *</label>
+                <textarea id="project-notes" rows="4" required placeholder="Describe the vibe (e.g., fast speed-ramps with exhaust sound, 9:16 + 16:9 exports, needed by Friday)..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-amber-500 transition-colors resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-zinc-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/20 hover:shadow-amber-500/40 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-clapperboard"></i>
+                <span>Send Edit Brief</span>
+              </button>
+            </form>
+
+            <!-- Instant UI Confirmation Banner -->
+            <div id="booking-confirmation" class="hidden mt-5 p-4 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-100 flex items-start gap-3">
+              <i class="fa-solid fa-circle-check text-amber-400 text-xl mt-0.5"></i>
+              <div class="text-sm">
+                <p class="font-bold text-white">Edit Brief Received!</p>
+                <p id="booking-summary" class="text-zinc-200 mt-0.5 text-xs sm:text-sm"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800/90 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400 font-mono">
+      <p>&copy; <span id="year"></span> YASHAS N. &mdash; Video Editor (Adobe Premiere Pro 2027).</p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://www.instagram.com/_yashu_vlogs_?bqrl=MXV0Nms1a3h3cjYwZg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors inline-flex items-center gap-1.5">
+          <i class="fa-brands fa-instagram text-amber-400"></i>
+          <span>@_yashu_vlogs_</span>
+        </a>
+        <span>&bull;</span>
+        <a href="tel:+91634168023" class="hover:text-amber-400 transition-colors">+91 634168023</a>
+        <span>&bull;</span>
+        <a href="mailto:yashueditzz063@gmail.com" class="hover:text-amber-400 transition-colors">yashueditzz063@gmail.com</a>
+        <span>&bull;</span>
+        <a href="#hero" class="hover:text-amber-400 transition-colors">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Video Preview & Breakdown Modal -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="studio-panel border border-zinc-700 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl">
+      <!-- Modal Top Bar -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-950/90">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modal-category-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/35 shrink-0">
+            Reels
+          </span>
+          <h3 id="modal-title" class="text-base sm:text-lg font-bold text-white truncate">Project Title</h3>
+        </div>
+        <button onclick="closeVideoModal()" aria-label="Close Preview" class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Video Embed / Preview Player Viewport -->
+      <div id="modal-player-container" class="relative aspect-video bg-zinc-950 overflow-hidden border-b border-zinc-800 flex items-center justify-center">
+        <!-- Live Embedded Google Drive / YouTube Player (Shown when embedUrl is present) -->
+        <div id="modal-embed-wrapper" class="hidden w-full h-full relative flex items-center justify-center bg-black">
+          <iframe
+            id="modal-iframe"
+            src=""
+            class="w-full h-full border-0"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+            title="Video Showreel Player">
+          </iframe>
+        </div>
+
+        <!-- Fallback / Coming Soon Preview Viewport (Shown when no embedUrl is set yet) -->
+        <div id="modal-fallback-wrapper" class="w-full h-full relative">
+          <img id="modal-thumb" src="" alt="Video Preview Frame" class="w-full h-full object-cover opacity-45" />
+          <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent"></div>
+          
+          <!-- Simulated NLE Player & Embed Slot -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+            <a id="modal-watch-btn" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="w-16 h-16 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center text-xl shadow-2xl shadow-amber-500/40 hover:scale-110 transition-transform mb-3">
+              <i class="fa-solid fa-play ml-0.5"></i>
+            </a>
+            <p class="font-display font-bold text-white text-base sm:text-lg">Watch Full-Resolution Cut</p>
+            <p class="text-xs font-mono text-amber-300 mt-1">
+              Software: Adobe Premiere Pro 2027 &bull; <span id="modal-specs">4K Master</span>
+            </p>
+            <p class="text-[11px] text-zinc-400 mt-2 max-w-md">
+              (Opens Google Drive / YouTube showreel link — ready for direct video embed)
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editing Breakdown Details -->
+      <div class="p-6 bg-zinc-900/70 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-mono uppercase tracking-wider text-amber-400">Post-Production Breakdown</span>
+          <div class="flex items-center gap-3">
+            <span id="modal-deliverables" class="text-xs font-mono text-zinc-400"></span>
+            <a id="modal-drive-fallback-link" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950 border border-zinc-700 hover:border-amber-500/50 text-[11px] font-mono text-amber-300 transition-colors">
+              <i class="fa-brands fa-google-drive"></i>
+              <span>Open in Drive</span>
+            </a>
+            <a id="modal-ig-fallback-link" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950 border border-amber-500/40 hover:bg-amber-500/15 text-[11px] font-mono text-amber-300 transition-colors">
+              <i class="fa-brands fa-instagram"></i>
+              <span>Watch on Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <p id="modal-description" class="text-sm text-zinc-300 leading-relaxed"></p>
+
+        <!-- Techniques Checklist -->
+        <div id="modal-techniques" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"></div>
+
+        <div class="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="bookThisStyle()" class="px-5 py-2.5 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs sm:text-sm hover:bg-amber-400 transition-colors">
+            Book a Similar Edit &rarr;
+          </button>
+          <button onclick="closeVideoModal()" class="px-4 py-2.5 rounded-xl bg-zinc-800 text-zinc-200 text-xs font-medium hover:bg-zinc-700">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application JavaScript -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Curated Video Editing Portfolio Projects (Reels, Automotive, Podcasts, Ads, Wedding & Pre-Wedding)
+    const videoProjects = [
+      {
+        id: 'reels-shorts',
+        category: 'reels',
+        categoryLabel: 'Reels & Shorts',
+        title: 'Instagram Reels & High-Retention Shorts',
+        aspect: '9:16 Vertical',
+        duration: '00:45',
+        software: 'Premiere Pro 2027',
+        thumbnail: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80',
+        summary: 'Fast-paced vertical storytelling engineered to hook viewers in the first 2 seconds using kinetic captions, punch-in reframing, optical speed ramps, and layered riser/whoosh SFX.',
+        deliverables: '1080x1920 60fps MP4 + Burned Captions',
+        specs: '9:16 Vertical &bull; 60fps &bull; Dynamic Captions',
+        techniques: [
+          '3-second visual hook & pattern interrupts',
+          'Animated word-by-word kinetic typography',
+          'Frame-accurate beat cuts & transition SFX',
+          'Auto-reframe & Lumetri punchy contrast'
+        ],
+        badgeText: 'Watch Instagram Reel',
+        isVertical: true,
+        embedUrl: 'https://drive.google.com/file/d/18uv7GBAMNJsfI6ekvUzdTAoDyafE6qCp/preview',
+        driveUrl: 'https://drive.google.com/file/d/18uv7GBAMNJsfI6ekvUzdTAoDyafE6qCp/view?usp=drivesdk'
+      },
+      {
+        id: 'viral-reel-dnfm',
+        category: 'reels',
+        categoryLabel: 'Reels & Shorts',
+        title: 'Viral Instagram Reel Cut — DNfmXpaBjwR',
+        aspect: '9:16 Vertical',
+        duration: 'VIRAL',
+        software: 'Premiere Pro 2027',
+        thumbnail: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=900&q=80',
+        summary: 'High-retention viral Instagram Reel edited in Adobe Premiere Pro 2027 with rapid hook pacing, beat-matched transition cuts, expressive motion emphasis, and punchy sound design.',
+        deliverables: '9:16 Vertical Viral Reel + Beat & SFX Mix',
+        specs: '9:16 Vertical &bull; Viral Pacing &bull; Sound Design',
+        techniques: [
+          'Instant scroll-stopping opening hook & cut rhythm',
+          'Beat-synced velocity shifts & dynamic zooms',
+          'Crisp riser, impact & whoosh SFX layering',
+          'Vibrance & contrast tuning for mobile OLED screens'
+        ],
+        badgeText: 'Viral Reel • Watch Cut',
+        isVertical: true,
+        embedUrl: 'https://www.instagram.com/reel/DNfmXpaBjwR/embed/',
+        instagramUrl: 'https://www.instagram.com/reel/DNfmXpaBjwR/?lqvp=N2RpMHN5bTc3M3hq'
+      },
+      {
+        id: 'viral-reel-dkyx',
+        category: 'reels',
+        categoryLabel: 'Reels & Shorts',
+        title: 'Viral Instagram Reel Cut — DKyXaOGBGQA',
+        aspect: '9:16 Vertical',
+        duration: 'VIRAL',
+        software: 'Premiere Pro 2027',
+        thumbnail: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80',
+        summary: 'Engaging viral Instagram Reel crafted in Premiere Pro 2027 focusing on tight storytelling flow, clean visual transitions, audio punch, and repeat-watch retention.',
+        deliverables: '9:16 Vertical Viral Reel + Social Master',
+        specs: '9:16 Vertical &bull; High Retention &bull; Color Graded',
+        techniques: [
+          'Tight dead-air removal for non-stop momentum',
+          'Smooth motion transitions & frame accents',
+          'Balanced voice/music ducking & impact SFX',
+          'Platform-ready sharpness & color finishing'
+        ],
+        badgeText: 'Viral Reel • Watch Cut',
+        isVertical: true,
+        embedUrl: 'https://www.instagram.com/reel/DKyXaOGBGQA/embed/',
+        instagramUrl: 'https://www.instagram.com/reel/DKyXaOGBGQA/?hvrq=MXgzbHEweHBlMDQxZQ=='
+      },
+      {
+        id: 'car-delivery',
+        category: 'automotive',
+        categoryLabel: 'Car & Bike Delivery',
+        title: 'Luxury Car & Superbike Delivery Reveal',
+        aspect: '16:9 & 9:16',
+        duration: '01:15',
+        software: 'Premiere Pro 2027',
+        thumbnail: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=900&q=80',
+        summary: 'Adrenaline-charged showroom handover and rolling highway cinematography featuring custom speed-ramping curves, raw exhaust note sound design, and moody metallic color grading.',
+        deliverables: '4K Master + Instagram Delivery Reel',
+        specs: '4K 60fps &bull; Optical Flow Speed Ramps',
+        techniques: [
+          'Optical Flow speed-ramping on wheel & badge reveals',
+          'Raw exhaust rev & turbo blow-off audio layering',
+          'Showroom LED reflection & deep shadow grading',
+          'Bass-drop beat synchronization'
+        ],
+        driveUrl: 'https://drive.google.com'
+      },
+      {
+        id: 'yt-podcast',
+        category: 'podcast',
+        categoryLabel: 'YouTube & Podcasts',
+        title: 'YouTube Long-Form & Multi-Cam Podcast Edit',
+        aspect: '16:9 4K',
+        duration: '42:10',
+        software: 'Premiere Pro 2027',
+        thumbnail: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80',
+        summary: 'Full episode post-production featuring 3-camera speaker switching, a high-retention cold-open hook trailer, broadcast vocal EQ cleanup, B-roll callouts, and 5 viral Shorts cutdowns.',
+        deliverables: '4K Full Episode + 5 Viral Reels Cutdowns',
+        specs: '16:9 Multi-Cam &bull; Broadcast Audio Mix',
+        techniques: [
+          'Multi-cam angle sync & speaker reaction cuts',
+          'High-retention 45s cold-open trailer intro',
+          'Essential Sound studio vocal clarity & leveling',
+          'Contextual B-roll, lower-thirds & chapter markers'
+        ],
+        driveUrl: 'https://drive.google.com'
+      },
+      {
+        id: 'commercial-ad',
+        category: 'ads',
+        categoryLabel: 'Commercial Ads',
+        title: 'High-Converting Commercial / Brand Ad',
+        aspect: '16:9 / 4:5 / 9:16',
+        duration: '00:30',
+        software: 'Premiere Pro 2027',
+        thumbnail: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=80',
+        summary: 'Performance-focused brand commercial built with crisp rhythmic pacing, custom motion graphic feature callouts, tactile product SFX, and high-converting CTA framing.',
+        deliverables: 'Multi-Aspect Ad Pack (16:9, 4:5, 9:16)',
+        specs: 'Commercial Grade &bull; Motion Callouts',
+        techniques: [
+          'Problem-to-solution visual pacing structure',
+          'Clean motion graphics & spec callout titles',
+          'Crisp foley sound design on product interactions',
+          'Multi-platform aspect ratio exports for Meta & YT'
+        ],
+        driveUrl: 'https://drive.google.com'
+      },
+      {
+        id: 'wedding-film',
+        category: 'wedding',
+        categoryLabel: 'Wedding & Pre-Wedding',
+        title: 'Cinematic Wedding Highlight Film',
+        aspect: '16:9 4K',
+        duration: '04:30',
+        software: 'Premiere Pro 2027',
+        thumbnail: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
+        summary: 'Emotional narrative wedding film weaving candid rituals, family blessings, and live ceremony audio into a licensed orchestral score with natural, true-to-life skin-tone color grading.',
+        deliverables: '4K Highlight Film + 60s IG Teaser',
+        specs: '16:9 Cinema &bull; True Skin-Tone LUTs',
+        techniques: [
+          'Story-driven J/L-cut ceremony vow & speech weaving',
+          'Multi-cam ritual matching & smooth dissolves',
+          'Natural skin-tone preservation & filmic contrast',
+          'Emotional musical build-up & ambient audio mix'
+        ],
+        badgeText: 'Watch Wedding Film',
+        embedUrl: 'https://drive.google.com/file/d/110jkJlmVXXkwmyVuaz935FBE1InxUYeq/preview',
+        driveUrl: 'https://drive.google.com/file/d/110jkJlmVXXkwmyVuaz935FBE1InxUYeq/view?usp=drivesdk'
+      },
+      {
+        id: 'pre-wedding',
+        category: 'wedding',
+        categoryLabel: 'Wedding & Pre-Wedding',
+        title: 'Romantic Pre-Wedding Teaser',
+        aspect: '2.39:1 Cinema',
+        duration: '02:15',
+        software: 'Premiere Pro 2027',
+        thumbnail: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80',
+        summary: 'Dreamy golden-hour pre-wedding teaser crafted with silky slow-motion sequences, warm sunset LUTs, lyrical beat transitions, and anamorphic widescreen framing.',
+        deliverables: '4K Widescreen Teaser + Save-The-Date Reel',
+        specs: '2.39:1 Scope &bull; Golden-Hour Color Grade',
+        techniques: [
+          'Silky 60fps/120fps slow-motion sequence pacing',
+          'Warm golden-hour & pastel romantic color grading',
+          'Light-leak & seamless whip-pan transitions',
+          'Lyrical score sync & Save-The-Date title animation'
+        ],
+        badgeText: 'Watch Pre-Wedding Film',
+        embedUrl: 'https://drive.google.com/file/d/1KKER80H8CeK0R631jxiEx7_4JH-0ukQZ/preview',
+        driveUrl: 'https://drive.google.com/file/d/1KKER80H8CeK0R631jxiEx7_4JH-0ukQZ/view?usp=drivesdk'
+      }
+    ];
+
+    let activeProjectTitle = '';
+
+    // Render Portfolio Cards
+    function renderPortfolio(filter = 'all') {
+      const grid = document.getElementById('portfolio-grid');
+      const items = filter === 'all'
+        ? videoProjects
+        : videoProjects.filter(p => p.category === filter);
+
+      grid.innerHTML = items.map(item => `
+        <article onclick="openProjectModal('${item.id}')" class="studio-panel rounded-3xl overflow-hidden flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 ${item.embedUrl ? 'ring-1 ring-amber-500/35' : ''}">
+          <div>
+            <!-- Video Thumbnail Frame -->
+            <div class="relative aspect-video bg-zinc-950 overflow-hidden">
+              <img 
+                src="${item.thumbnail}" 
+                alt="${item.title}"
+                onerror="this.src='https://placehold.co/800x450/121216/f59e0b?text=${encodeURIComponent(item.categoryLabel)}'"
+                class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/25 to-transparent"></div>
+
+              <!-- Top Badges: Aspect Ratio & Duration / Live Cut -->
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono">
+                <span class="px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-white border border-white/10">
+                  ${item.aspect}
+                </span>
+                ${item.embedUrl ? `
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-zinc-950 font-bold shadow-md flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-950 animate-ping"></span>
+                    ${item.badgeText || 'Watch Film'}
+                  </span>
+                ` : `
+                  <span class="px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-amber-300 border border-amber-500/30">
+                    ${item.duration}
+                  </span>
+                `}
+              </div>
+
+              <!-- Center Play Button Overlay -->
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-amber-500/90 text-zinc-950 flex items-center justify-center text-base shadow-lg shadow-amber-500/30 group-hover:scale-110 group-hover:bg-amber-400 transition-all">
+                  <i class="fa-solid fa-play ml-0.5"></i>
+                </div>
+              </div>
+
+              <!-- Bottom Premiere Pro 2027 Tag -->
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-md bg-indigo-950/90 border border-indigo-400/40 text-indigo-200 font-mono text-[10px] font-semibold">
+                  Pr 2027 &bull; ${item.categoryLabel}
+                </span>
+                ${item.embedUrl ? `
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] font-semibold">
+                    Live Cut
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Card Copy -->
+            <div class="p-6 pb-4">
+              <h3 class="font-display text-xl font-bold text-white group-hover:text-amber-300 transition-colors">
+                ${item.title}
+              </h3>
+              <p class="text-zinc-400 text-sm mt-2 leading-relaxed">
+                ${item.summary}
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer -->
+          <div class="px-6 pb-6 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs font-mono">
+            <span class="text-zinc-400">${item.software}</span>
+            <span class="text-amber-400 group-hover:translate-x-1 transition-transform font-semibold">
+              ${item.embedUrl ? 'Watch & Breakdown' : 'Inspect Breakdown'} &rarr;
+            </span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter Portfolio Tabs
+    function filterPortfolio(category) {
+      renderPortfolio(category);
+      const tabIds = ['all', 'reels', 'automotive', 'podcast', 'ads', 'wedding'];
+      tabIds.forEach(id => {
+        const el = document.getElementById(`tab-${id}`);
+        if (!el) return;
+        const countSuffix = id === 'all' ? ` (${videoProjects.length})` : '';
+        if (id === 'all') el.textContent = `All Projects${countSuffix}`;
+        if (id === category) {
+          el.className = 'filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-amber-500 text-zinc-950 shadow-md shadow-amber-500/20';
+          el.setAttribute('aria-selected', 'true');
+        } else {
+          el.className = 'filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-amber-500/40 hover:text-white transition-all';
+          el.setAttribute('aria-selected', 'false');
+        }
+      });
+    }
+
+    // Open Video Modal
+    const videoModal = document.getElementById('video-modal');
+    function openProjectModal(projectId) {
+      const item = videoProjects.find(p => p.id === projectId);
+      if (!item) return;
+
+      activeProjectTitle = item.title;
+      document.getElementById('modal-category-badge').textContent = item.categoryLabel;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-deliverables').textContent = item.deliverables;
+      document.getElementById('modal-description').textContent = item.summary;
+
+      const embedWrapper = document.getElementById('modal-embed-wrapper');
+      const fallbackWrapper = document.getElementById('modal-fallback-wrapper');
+      const iframe = document.getElementById('modal-iframe');
+      const driveFallbackLink = document.getElementById('modal-drive-fallback-link');
+      const igFallbackLink = document.getElementById('modal-ig-fallback-link');
+      const playerContainer = document.getElementById('modal-player-container');
+
+      driveFallbackLink.classList.add('hidden');
+      igFallbackLink.classList.add('hidden');
+
+      if (item.embedUrl) {
+        iframe.src = item.embedUrl;
+        embedWrapper.classList.remove('hidden');
+        fallbackWrapper.classList.add('hidden');
+
+        if (item.driveUrl) {
+          driveFallbackLink.href = item.driveUrl;
+          driveFallbackLink.classList.remove('hidden');
+        }
+        if (item.instagramUrl) {
+          igFallbackLink.href = item.instagramUrl;
+          igFallbackLink.classList.remove('hidden');
+        }
+
+        // Adapt modal player framing for 9:16 vertical Reels vs 16:9 widescreen films
+        if (item.isVertical) {
+          playerContainer.className = 'relative h-[62vh] max-h-[560px] min-h-[400px] bg-zinc-950 overflow-hidden border-b border-zinc-800 flex items-center justify-center';
+          iframe.className = 'h-full aspect-[9/16] max-w-full bg-white border-0 rounded-xl shadow-2xl';
+        } else {
+          playerContainer.className = 'relative aspect-video bg-zinc-950 overflow-hidden border-b border-zinc-800 flex items-center justify-center';
+          iframe.className = 'w-full h-full border-0';
+        }
+      } else {
+        iframe.src = '';
+        playerContainer.className = 'relative aspect-video bg-zinc-950 overflow-hidden border-b border-zinc-800 flex items-center justify-center';
+        iframe.className = 'w-full h-full border-0';
+        embedWrapper.classList.add('hidden');
+        fallbackWrapper.classList.remove('hidden');
+        document.getElementById('modal-thumb').src = item.thumbnail;
+        document.getElementById('modal-specs').innerHTML = item.specs;
+        document.getElementById('modal-watch-btn').href = item.instagramUrl || item.driveUrl || 'https://drive.google.com';
+      }
+      });
+    }
+
+    // Open Video Modal
+    const videoModal = document.getElementById('video-modal');
+    function openProjectModal(projectId) {
+      const item = videoProjects.find(p => p.id === projectId);
+      if (!item) return;
+
+      activeProjectTitle = item.title;
+      document.getElementById('modal-category-badge').textContent = item.categoryLabel;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-deliverables').textContent = item.deliverables;
+      document.getElementById('modal-description').textContent = item.summary;
+
+      const embedWrapper = document.getElementById('modal-embed-wrapper');
+      const fallbackWrapper = document.getElementById('modal-fallback-wrapper');
+      const iframe = document.getElementById('modal-iframe');
+      const driveFallbackLink = document.getElementById('modal-drive-fallback-link');
+      const playerContainer = document.getElementById('modal-player-container');
+
+      if (item.embedUrl) {
+        iframe.src = item.embedUrl;
+        embedWrapper.classList.remove('hidden');
+        fallbackWrapper.classList.add('hidden');
+        driveFallbackLink.href = item.driveUrl;
+        driveFallbackLink.classList.remove('hidden');
+
+        // Adapt modal player framing for 9:16 vertical Reels vs 16:9 widescreen films
+        if (item.isVertical) {
+          playerContainer.className = 'relative h-[60vh] max-h-[540px] min-h-[380px] bg-zinc-950 overflow-hidden border-b border-zinc-800 flex items-center justify-center';
+          iframe.className = 'h-full aspect-[9/16] max-w-full border-0 shadow-2xl';
+        } else {
+          playerContainer.className = 'relative aspect-video bg-zinc-950 overflow-hidden border-b border-zinc-800 flex items-center justify-center';
+          iframe.className = 'w-full h-full border-0';
+        }
+      } else {
+        iframe.src = '';
+        playerContainer.className = 'relative aspect-video bg-zinc-950 overflow-hidden border-b border-zinc-800 flex items-center justify-center';
+        iframe.className = 'w-full h-full border-0';
+        embedWrapper.classList.add('hidden');
+        fallbackWrapper.classList.remove('hidden');
+        driveFallbackLink.classList.add('hidden');
+        document.getElementById('modal-thumb').src = item.thumbnail;
+        document.getElementById('modal-specs').innerHTML = item.specs;
+        document.getElementById('modal-watch-btn').href = item.driveUrl;
+      }
+
+      document.getElementById('modal-techniques').innerHTML = item.techniques.map(tech => `
+        <div class="p-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 flex items-start gap-2 text-xs text-zinc-200">
+          <i class="fa-solid fa-check text-amber-400 mt-0.5 shrink-0"></i>
+          <span>${tech}</span>
+        </div>
+      `).join('');
+
+      videoModal.classList.remove('hidden');
+      videoModal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      const iframe = document.getElementById('modal-iframe');
+      if (iframe) iframe.src = '';
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+    }
+
+    // Pre-select video type in booking form from modal
+    function bookThisStyle() {
+      closeVideoModal();
+      const select = document.getElementById('video-type');
+      for (let i = 0; i < select.options.length; i++) {
+        if (activeProjectTitle.toLowerCase().includes('reel') && select.options[i].value.includes('Reels')) {
+          select.selectedIndex = i;
+          break;
+        } else if (activeProjectTitle.toLowerCase().includes('car') && select.options[i].value.includes('Car')) {
+          select.selectedIndex = i;
+          break;
+        } else if (activeProjectTitle.toLowerCase().includes('podcast') && select.options[i].value.includes('Podcast')) {
+          select.selectedIndex = i;
+          break;
+        } else if (activeProjectTitle.toLowerCase().includes('commercial') && select.options[i].value.includes('Commercial')) {
+          select.selectedIndex = i;
+          break;
+        } else if (activeProjectTitle.toLowerCase().includes('pre-wedding') && select.options[i].value.includes('Pre-Wedding')) {
+          select.selectedIndex = i;
+          break;
+        } else if (activeProjectTitle.toLowerCase().includes('wedding') && select.options[i].value.includes('Wedding Highlight')) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Modal backdrop & Escape close
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) closeVideoModal();
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('hidden');
+    }
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    // One-Click Copy Email (execCommand for iframe compatibility)
+    function copyContactEmail() {
+      const email = 'yashueditzz063@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const status = document.getElementById('copy-status');
+        status.textContent = 'Copied!';
+        setTimeout(() => { status.textContent = 'Copy'; }, 2000);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // One-Click Copy Phone Number
+    function copyContactPhone() {
+      const phone = '+91 634168023';
+      const tempInput = document.createElement('input');
+      tempInput.value = phone;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const status = document.getElementById('copy-phone-status');
+        status.textContent = 'Copied!';
+        setTimeout(() => { status.textContent = 'Copy'; }, 2000);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Booking Form Submission
+    document.getElementById('booking-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const type = document.getElementById('video-type').value;
+      const banner = document.getElementById('booking-confirmation');
+      const summary = document.getElementById('booking-summary');
+
+      summary.textContent = `Thanks, ${name}! Your project brief for "${type}" has been logged. Yashas will review your requirements and reach out shortly.`;
+      banner.classList.remove('hidden');
+      this.reset();
+    });
+
+    // Initial Render
+    renderPortfolio('all');
+  </script>
+</body>
+</html>
